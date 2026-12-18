@@ -1,5 +1,5 @@
 /**
- * Alain Ops Assistant — Mark I (Ongoing Open-Source Flagship Series).
+ * SouL Ops Assistant — Mark I (Ongoing Open-Source Flagship Series).
  * Privacy-first local intent router, guardrail validator, and plain-language responder.
  * Zero external dependencies; never leaks PII or executes unapproved destructive commands.
  */
