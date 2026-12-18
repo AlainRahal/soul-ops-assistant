@@ -1,0 +1,23 @@
+{
+  "name": "alain-ops-assistant",
+  "version": "1.0.0",
+  "description": "Ongoing Open-Source Flagship Series (Mark I): Privacy-first, zero-dependency local AI task router, ITIL/network helper, and plain-language assistant framework.",
+  "type": "module",
+  "main": "src/assistant.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "ai-assistant",
+    "aiops",
+    "automation",
+    "itil",
+    "open-source",
+    "nodejs"
+  ],
+  "author": "Alain Rahal",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
