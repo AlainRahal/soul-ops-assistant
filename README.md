@@ -1,4 +1,4 @@
-# alain-ops-assistant (Mark I — Ongoing Open-Source Series)
+# soul-ops-assistant (Mark I — Ongoing Open-Source Series)
 
 > **Flagship Open-Source Assistant Series (Mark I -> Mark II -> ...):** Privacy-first local task router, PII/IP sanitizer, human-approval guardrail, and modular plugin hub connecting Networking, ITIL Troubleshooting, Budgeting, and Applied Cryptography tools.
 
