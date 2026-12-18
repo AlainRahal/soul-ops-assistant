@@ -1,4 +1,4 @@
-# Contributing to alain-ops-assistant (Mark Series)
+# Contributing to soul-ops-assistant (Mark Series)
 
 We welcome community contributors to help evolve **Mark I -> Mark II**!
 
