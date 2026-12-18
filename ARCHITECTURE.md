@@ -1,4 +1,4 @@
-# Architecture — Alain Ops Assistant (Mark I)
+# Architecture — SouL Ops Assistant (Mark I)
 
 Follows a three-stage **Bounded Agent Pipeline**:
 1. **Sanitization Layer** (`sanitizePromptInput`) strips IPs, emails, and private keys locally.
