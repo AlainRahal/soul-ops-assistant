@@ -1,9 +1,12 @@
 {
   "name": "soul-ops-assistant",
-  "version": "1.1.0",
-  "description": "Ongoing Open-Source Flagship Series (Mark II): Zero-Trust local AI task router, ITIL v4 KEDB runbook lookup, and NIST SP 800-207 operator brief generator.",
+  "version": "1.2.0",
+  "description": "Ongoing Open-Source Flagship Series (Mark III): Zero-Trust local AI task router, hierarchical payload AST parser, ITIL v4 Change Enablement & KEDB engine, and NIST SP 800-207 / OWASP LLM Top 10 operator brief generator.",
   "type": "module",
   "main": "src/assistant.js",
+  "bin": {
+    "soul-ops": "./cli.js"
+  },
   "scripts": {
     "test": "node --test"
   },
@@ -11,7 +14,9 @@
     "ai-assistant",
     "aiops",
     "automation",
-    "itil",
+    "itil-v4",
+    "nist-sp-800-207",
+    "owasp-llm-top-10",
     "open-source",
     "nodejs"
   ],
