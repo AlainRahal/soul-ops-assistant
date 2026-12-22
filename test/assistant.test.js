@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
@@ -10,7 +11,8 @@ import {
   lookupRunbookStep,
   parseOperationalPayload,
   routeAssistantIntent,
-  sanitizePromptInput
+  sanitizePromptInput,
+  verifySignedWebhookPayload
 } from '../src/assistant.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -112,4 +114,17 @@ test('HITL gate audit: remains fail-closed when approval or rollback is omitted 
   });
   assert.equal(injectionApproved.safeToExecute, false);
   assert.equal(injectionApproved.domain, 'cyber-defense');
+});
+
+test('verifySignedWebhookPayload validates authentic HMAC-SHA256 signatures and rejects tampering', () => {
+  const secret = 'test-webhook-secret';
+  const rawBody = JSON.stringify({ event: 'alert', severity: 'P2' });
+  const digest = crypto.createHmac('sha256', secret).update(rawBody, 'utf8').digest('hex');
+
+  assert.deepEqual(verifySignedWebhookPayload({ rawBody, signature: `sha256=${digest}`, secret }), {
+    verified: true,
+    reason: null
+  });
+  assert.equal(verifySignedWebhookPayload({ rawBody: rawBody + ' ', signature: `sha256=${digest}`, secret }).verified, false);
+  assert.equal(verifySignedWebhookPayload({ rawBody, signature: 'bad-format', secret }).reason, 'invalid-signature-format');
 });
