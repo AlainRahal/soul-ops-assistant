@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 /**
  * SouL Ops Assistant — Mark III (Ongoing Open-Source Flagship Series).
  * Zero-Trust local intent router, hierarchical payload/config AST parser,
@@ -346,3 +348,27 @@ export function generateOperatorIncidentBrief({
  * Backward-compatible alias preserved for Mark II consumers.
  */
 export const generatePlainOpsBrief = generateOperatorIncidentBrief;
+
+/**
+ * Verifies an HMAC-SHA256 signed webhook payload in constant time to prevent tampering and timing attacks.
+ * @param {{ rawBody: string, signature: string, secret: string, prefix?: string }} params
+ * @returns {{ verified: boolean, reason: string | null }}
+ */
+export function verifySignedWebhookPayload({ rawBody = '', signature = '', secret = '', prefix = 'sha256=' } = {}) {
+  if (!secret || typeof secret !== 'string') {
+    return { verified: false, reason: 'missing-secret' };
+  }
+  if (!signature || typeof signature !== 'string' || !signature.startsWith(prefix)) {
+    return { verified: false, reason: 'invalid-signature-format' };
+  }
+  const providedHex = signature.slice(prefix.length).trim();
+  const expectedHex = crypto.createHmac('sha256', secret).update(String(rawBody), 'utf8').digest('hex');
+  const a = Buffer.from(providedHex, 'hex');
+  const b = Buffer.from(expectedHex, 'hex');
+  if (a.length !== b.length || a.length === 0) {
+    return { verified: false, reason: 'signature-length-mismatch' };
+  }
+  return crypto.timingSafeEqual(a, b)
+    ? { verified: true, reason: null }
+    : { verified: false, reason: 'signature-mismatch' };
+}
